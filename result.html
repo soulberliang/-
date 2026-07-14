@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Result | StockPredict AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="glass-card container-wide">
+        <span class="badge">LINEAR REGRESSION ENGINE v1.0</span>
+        <h1>{{ ticker }} Forecast Analysis</h1>
+        <p class="subtitle">Estimated target price for the next {{ days }} day(s)</p>
+
+        <div class="price-display">
+            ${{ price }}
+        </div>
+
+        <div class="chart-wrapper">
+            <div id="live-chart" style="width: 100%; height: 400px;"></div>
+        </div>
+
+        <div style="max-width: 240px; margin: 0 auto;">
+            <form action="/home">
+                <button type="submit">New Analysis</button>
+            </form>
+        </div>
+        
+        <p style="margin-top: 25px;">
+            <a href="/" style="color: var(--text-muted); font-size: 0.85rem; text-decoration: none;">Sign Out</a>
+        </p>
+    </div>
+
+    <script type="text/javascript">
+        // 1. 安全接收 Flask 后端传递过来的 Python 数组
+        const histDates = {{ hist_dates | tojson }};
+        const histPrices = {{ hist_prices | tojson }};
+        const futureDates = {{ future_dates | tojson }};
+        const predPrices = {{ pred_prices | tojson }};
+
+        // 2. 将历史时间与预测时间无缝拼接成一条完整的时间轴
+        const allDates = histDates.concat(futureDates);
+        
+        // 3. 处理历史曲线数据：后面预测的天数用 null 填充占位
+        const histSeriesData = histPrices.concat(new Array(futureDates.length).fill(null));
+        
+        // 4. 处理预测曲线数据：前面历史的部分用 null 填充
+        // 为了让两条线无缝首尾相连，把历史的最后一天的价格作为预测线的起点
+        const predSeriesData = new Array(histPrices.length - 1).fill(null)
+            .concat([histPrices[histPrices.length - 1]])
+            .concat(predPrices);
+
+        // 5. 初始化图表容器
+        const chartDom = document.getElementById('live-chart');
+        const myChart = echarts.init(chartDom);
+        
+        // 6. 编写交互配置项
+        const option = {
+            // ⭐ 核心实现：开启鼠标悬浮的十字准星和数值气泡
+            tooltip: {
+                trigger: 'axis',
+                backgroundColor: 'rgba(255, 255, 255, 0.95)', 
+                borderWidth: 0,
+                shadowBlur: 8,
+                shadowColor: 'rgba(0, 0, 0, 0.2)',
+                textStyle: { color: '#333' },
+                axisPointer: {
+                    type: 'cross', // 激活十字准星（横轴纵轴同步显示对应数字）
+                    label: {
+                        backgroundColor: '#4b5563', // 轴线上浮动数字的气泡底色
+                        precision: 2
+                    }
+                }
+            },
+            legend: {
+                data: ['Historical Price', 'Predicted Price'],
+                textStyle: { color: 'auto' }, // 自动适配文字颜色
+                bottom: '0%'
+            },
+            grid: {
+                left: '3%',
+                right: '4%',
+                top: '10%',
+                bottom: '15%',
+                containLabel: true // 防止标签溢出外层 wrapper
+            },
+            xAxis: {
+                type: 'category',
+                data: allDates,
+                axisLabel: {
+                    rotate: 45, // 日期倾斜 45 度，防止拥挤重叠
+                    color: 'auto'
+                }
+            },
+            yAxis: {
+                type: 'value',
+                scale: true, // 自适应缩放，放大股票上下波动细节（不强制从0开始）
+                axisLabel: {
+                    formatter: '${value}', // 在 y 轴数字前添加美金符号
+                    color: 'auto'
+                }
+            },
+            series: [
+                {
+                    name: 'Historical Price',
+                    type: 'line',
+                    data: histSeriesData,
+                    showSymbol: false, // 默认不显示圆点，鼠标悬停时才显现
+                    itemStyle: { color: '#3b82f6' }, // 科技感蓝色
+                    lineStyle: { width: 3 }
+                },
+                {
+                    name: 'Predicted Price',
+                    type: 'line',
+                    data: predSeriesData,
+                    showSymbol: false,
+                    itemStyle: { color: '#ef4444' }, // 警示红色
+                    lineStyle: {
+                        width: 3,
+                        type: 'dashed' // 虚线效果代表未来预测
+                    }
+                }
+            ]
+        };
+
+        // 7. 将配置注入实例，开始渲染
+        myChart.setOption(option);
+
+        // 8. 响应式布局：当浏览器窗口大小缩放时，图表也跟着丝滑缩放
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>

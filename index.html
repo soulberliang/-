@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | StockPredict AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="glass-card">
+        <h1>Asset Configuration</h1>
+        <p class="subtitle">Select equity and forecast parameters</p>
+        
+        <form action="/predict" method="post">
+            <div class="form-group">
+                <label>Equity Ticker</label>
+                <select name="ticker">
+                    <option value="AAPL">Apple Inc. (AAPL)</option>
+                    <option value="MSFT">Microsoft Corp. (MSFT)</option>
+                    <option value="GOOG">Alphabet Inc. (GOOGL)</option>
+                    <option value="AMZN">Amazon.com Inc. (AMZN)</option>
+                    <option value="TSLA">Tesla, Inc. (TSLA)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Forecast Horizon</label>
+                <select name="days">
+                    <option value="1">Next Trading Day</option>
+                    <option value="7">7-Day Outlook</option>
+                    <option value="30">30-Day Outlook</option>
+                </select>
+            </div>
+
+            <button type="submit">Run Prediction Model</button>
+        </form>
+    </div>
+</body>
+</html>

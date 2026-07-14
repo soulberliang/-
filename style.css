@@ -1,0 +1,134 @@
+:root {
+    --bg-body: #f8fafc;
+    --card-bg: #ffffff;
+    --primary-blue: #2563eb; /* 经典金融蓝 */
+    --text-header: #1e293b;
+    --text-body: #475569;
+    --text-muted: #94a3b8;
+    --border-ui: #e2e8f0;
+    --success-green: #10b981;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    color: var(--text-body);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-ui);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+}
+
+.container-wide {
+    max-width: 950px;
+}
+
+h1 {
+    color: var(--text-header);
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+/* Form Styles */
+.form-group {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-header);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 14px;
+    background: #fcfcfd;
+    border: 1px solid var(--border-ui);
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    color: var(--text-header);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-blue);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Prediction Result Specifics */
+.price-display {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--success-green);
+    margin: 15px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-wrapper {
+    background: #ffffff;
+    border: 1px solid var(--border-ui);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.chart-wrapper img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.badge {
+    background: #eff6ff;
+    color: var(--primary-blue);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 15px;
+}
